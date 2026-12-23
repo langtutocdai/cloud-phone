@@ -1,0 +1,32 @@
+# Control plane: postgres + redis + api. Copy .env.example -> .env and fill secrets first.
+# Postgres/Redis are not published to the host; api binds 127.0.0.1 only (put Caddy/TLS in front).
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: cloudphone
+      POSTGRES_USER: cloudphone
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes: ["pg:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cloudphone -d cloudphone"]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+  redis:
+    image: redis:7
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: ["redis:/data"]
+    restart: unless-stopped
+  api:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://cloudphone:${POSTGRES_PASSWORD}@db:5432/cloudphone
+      REDIS_URL: redis://redis:6379/0
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_started }
+    restart: unless-stopped
+volumes: { pg: {}, redis: {} }
