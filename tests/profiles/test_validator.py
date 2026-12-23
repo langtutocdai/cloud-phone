@@ -33,6 +33,50 @@ def test_validator_catches_gpu_and_tac_and_fingerprint(tmp_path):
     assert "display_mismatch" in codes or "schema" in codes
 
 
+def test_validator_catches_imsi_iccid_carrier_mismatch(tmp_path):
+    registry = IdentityRegistry(tmp_path / "reg.sqlite")
+    profile = generate_profile(
+        "samsung-galaxy-a54",
+        seed="imsi-mismatch",
+        instance_id="lab-imsi-1",
+        registry=registry,
+    )
+    registry.close()
+
+    broken = profile.model_dump()
+    broken["network"]["carrier"] = "MobiFone"
+    broken["network"]["mnc"] = "01"
+    broken["sim"]["imsi"] = "45204" + broken["sim"]["imsi"][5:]
+    broken["sim"]["iccid"] = "898404" + broken["sim"]["iccid"][6:]
+    report = validate_profile(broken)
+    codes = {issue.code for issue in report.issues if issue.level == "error"}
+    assert not report.ok
+    assert "imsi_mccmnc" in codes
+    assert "iccid_issuer" in codes
+
+
+def test_validator_warns_when_android_release_mismatches_redroid_image(tmp_path):
+    registry = IdentityRegistry(tmp_path / "reg.sqlite")
+    profile = generate_profile(
+        "samsung-galaxy-a54",
+        seed="redroid-mismatch",
+        instance_id="lab-redroid-1",
+        registry=registry,
+    )
+    registry.close()
+    assert profile.os.release == "16"
+    assert profile.redroid_image == "redroid/redroid:16.0.0_64only-latest"
+    assert profile.redroid_image_exact is True
+
+    broken = profile.model_dump()
+    broken["redroid_image"] = "redroid/redroid:13.0.0_64only-latest"
+    broken["redroid_image_exact"] = False
+    report = validate_profile(broken)
+    warnings = {issue.code for issue in report.issues if issue.level == "warning"}
+    assert "redroid_image_mismatch" in warnings
+    assert "redroid_image_inexact" in warnings
+
+
 def test_template_rejects_a54_wrong_resolution():
     from profiles.library import get_template
 

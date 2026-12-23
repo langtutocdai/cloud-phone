@@ -12,6 +12,7 @@ from profiles.schema import (
     DeviceProfile,
     DeviceTemplate,
     parse_fingerprint,
+    redroid_release_from_image,
     validate_profile_dict,
     validate_template_dict,
 )
@@ -152,7 +153,39 @@ def validate_template(template: DeviceTemplate | dict) -> Report:
     if item.os.name == "Android" and item.os.release == "12" and item.year >= 2023:
         report.add("error", "os_too_old", "2023+ template should not ship Android 12 as current OS", path)
 
+    _check_redroid_image(item.platform, item.os.release, item.redroid_image, item.redroid_image_exact, report, path)
+
     return report
+
+
+def _check_redroid_image(
+    platform: str,
+    release: str,
+    image: str | None,
+    exact: bool | None,
+    report: Report,
+    path: str,
+) -> None:
+    if platform != "android":
+        return
+    if not image:
+        report.add("warning", "redroid_image_missing", "Android template/profile has no redroid_image hint", path)
+        return
+    image_release = redroid_release_from_image(image)
+    if image_release != release:
+        report.add(
+            "warning",
+            "redroid_image_mismatch",
+            f"Android {release} does not match redroid image {image!r}",
+            path,
+        )
+    if exact is False:
+        report.add(
+            "warning",
+            "redroid_image_inexact",
+            f"redroid_image {image!r} is a nearest hint, not an exact Android {release} image",
+            path,
+        )
 
 
 def validate_profile(
@@ -227,6 +260,46 @@ def validate_profile(
 
     if item.platform == "android" and not ident.android_id:
         report.add("error", "android_id_missing", "Android profile requires android_id", path)
+
+    if item.platform == "android" and item.sim.imsi:
+        expected_imsi = item.network.mcc + item.network.mnc.zfill(2)
+        if not item.sim.imsi.startswith(expected_imsi):
+            report.add(
+                "error",
+                "imsi_mccmnc",
+                f"IMSI {item.sim.imsi} does not start with MCC/MNC {expected_imsi} for {item.network.carrier}",
+                path,
+            )
+    if item.platform == "android" and item.sim.iccid and item.network.iso_country == "vn":
+        expected_iccid = "8984" + item.network.mnc.zfill(2)
+        if not item.sim.iccid.startswith(expected_iccid):
+            report.add(
+                "error",
+                "iccid_issuer",
+                f"ICCID {item.sim.iccid} issuer does not match VN carrier MNC {item.network.mnc}",
+                path,
+            )
+
+    _check_redroid_image(
+        item.platform,
+        item.os.release,
+        item.redroid_image,
+        item.redroid_image_exact,
+        report,
+        path,
+    )
+    if (
+        item.platform == "android"
+        and template.redroid_image
+        and item.redroid_image
+        and item.redroid_image != template.redroid_image
+    ):
+        report.add(
+            "warning",
+            "redroid_image_mismatch",
+            "profile redroid_image != template redroid_image",
+            path,
+        )
 
     if seen is not None:
         for field_name, value in {

@@ -28,6 +28,40 @@ SDK_BY_RELEASE = {
     "17": 37,
 }
 
+# Official redroid/redroid tags on Docker Hub (multi-arch amd64+arm64).
+# There is no published "*-arm64" suffix; Hub returns 404 for e.g. 13.0.0_64only-arm64.
+REDROID_IMAGE_BY_RELEASE = {
+    "12": "redroid/redroid:12.0.0_64only-latest",
+    "13": "redroid/redroid:13.0.0_64only-latest",
+    "14": "redroid/redroid:14.0.0_64only-latest",
+    "15": "redroid/redroid:15.0.0_64only-latest",
+    "16": "redroid/redroid:16.0.0_64only-latest",
+}
+REDROID_IMAGE_RE = re.compile(
+    r"^redroid/redroid:(?P<release>[0-9]+)(?:\.[0-9]+)*"
+)
+
+
+def redroid_image_for_release(release: str) -> tuple[str | None, bool | None]:
+    """Return (image, exact) for an Android release. iOS callers should skip this."""
+    image = REDROID_IMAGE_BY_RELEASE.get(release)
+    if image:
+        return image, True
+    known = sorted(int(key) for key in REDROID_IMAGE_BY_RELEASE)
+    try:
+        wanted = int(release)
+    except ValueError:
+        return REDROID_IMAGE_BY_RELEASE["14"], False
+    nearest = min(known, key=lambda item: (abs(item - wanted), -item))
+    return REDROID_IMAGE_BY_RELEASE[str(nearest)], False
+
+
+def redroid_release_from_image(image: str | None) -> str | None:
+    if not image:
+        return None
+    match = REDROID_IMAGE_RE.match(image)
+    return match.group("release") if match else None
+
 
 class StrictModel(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
@@ -156,6 +190,8 @@ class DeviceTemplate(StrictModel):
     network_default: NetworkDefaults = Field(default_factory=NetworkDefaults)
     firmware: FirmwareSpec
     sources: list[str] = Field(default_factory=list)
+    redroid_image: str | None = None
+    redroid_image_exact: bool | None = None
 
     @field_validator("tac")
     @classmethod
@@ -185,6 +221,10 @@ class DeviceTemplate(StrictModel):
             raise ValueError("fingerprint build_type does not match os.build_type")
         if parsed["tags"] != self.os.build_tags:
             raise ValueError("fingerprint tags do not match os.build_tags")
+        if self.platform == "android" and self.redroid_image is None:
+            image, exact = redroid_image_for_release(self.os.release)
+            self.redroid_image = image
+            self.redroid_image_exact = exact
         return self
 
 
@@ -274,6 +314,8 @@ class DeviceProfile(StrictModel):
     sim: SimSpec
     firmware: FirmwareSpec
     sources: list[str] = Field(default_factory=list)
+    redroid_image: str | None = None
+    redroid_image_exact: bool | None = None
     created_at: str
 
 
