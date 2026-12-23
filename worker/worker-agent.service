@@ -1,0 +1,22 @@
+[Unit]
+Description=Cloud Phone Redroid Worker Agent
+After=network-online.target docker.service
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/cloud-phone
+EnvironmentFile=/etc/cloudphone/worker.env
+ExecStart=/opt/cloud-phone/.venv/bin/python -m worker.agent
+Restart=always
+RestartSec=5
+TimeoutStopSec=30
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/srv/cloudphone /var/run/docker.sock
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

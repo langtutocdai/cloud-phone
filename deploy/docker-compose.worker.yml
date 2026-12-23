@@ -1,0 +1,19 @@
+services:
+  worker-agent:
+    build:
+      context: ..
+      dockerfile: worker/Dockerfile
+    container_name: cloudphone-worker-agent
+    restart: unless-stopped
+    # Outbound only — no inbound ports published to public Internet.
+    # Uses host network so agent can reach WireGuard control-plane IP and localhost ADB (127.0.0.1).
+    network_mode: host
+    env_file:
+      - ./worker.env
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /srv/cloudphone:/srv/cloudphone
+    environment:
+      - WORKER_DATA_DIR=/srv/cloudphone/instances
+      - WORKER_SNAPSHOT_DIR=/srv/cloudphone/snapshots
+      - WORKER_PROXY_DIR=/srv/cloudphone/proxy

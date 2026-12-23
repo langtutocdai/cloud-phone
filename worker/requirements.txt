@@ -1,0 +1,6 @@
+# Core runtime dependencies for Cloud Phone worker agent & CLI
+PyYAML>=6.0
+psutil>=5.9
+websockets>=12.0
+# Optional: enable DOCKER_BACKEND=sdk if preferred over Docker CLI
+# docker>=7.0
