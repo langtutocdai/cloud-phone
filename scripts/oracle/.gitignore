@@ -1,0 +1,10 @@
+# Local claimer config and keys — never commit
+oracle.env
+*.env
+!.env.example
+!env.example
+*.pem
+*.key
+.oci/
+claim_arm.log
+*.log
