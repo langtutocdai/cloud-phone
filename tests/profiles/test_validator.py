@@ -1,0 +1,44 @@
+from profiles.generator import generate_profile
+from profiles.registry import IdentityRegistry
+from profiles.validator import validate_library, validate_profile, validate_template
+
+
+def test_library_validator_passes():
+    report = validate_library()
+    assert report.ok, report.to_dict()
+
+
+def test_validator_catches_gpu_and_tac_and_fingerprint(tmp_path):
+    registry = IdentityRegistry(tmp_path / "reg.sqlite")
+    profile = generate_profile(
+        "samsung-galaxy-a54",
+        seed="bad-case",
+        instance_id="lab-bad-1",
+        registry=registry,
+    )
+    registry.close()
+
+    broken = profile.model_dump()
+    broken["soc"]["gpu_renderer"] = "Adreno 740"
+    broken["identity"]["imei"] = "990000011234567"
+    broken["identity"]["fingerprint"] = "google/shiba/shiba:16/BP2A.250605.031/1:user/release-keys"
+    broken["display"]["width_px"] = 1440
+    broken["display"]["height_px"] = 3200
+    report = validate_profile(broken)
+    codes = {issue.code for issue in report.issues if issue.level == "error"}
+    assert not report.ok
+    assert "gpu_mismatch" in codes or "schema" in codes
+    assert "imei_luhn" in codes or "tac_mismatch" in codes or "schema" in codes
+    assert "fingerprint_mismatch" in codes or "schema" in codes
+    assert "display_mismatch" in codes or "schema" in codes
+
+
+def test_template_rejects_a54_wrong_resolution():
+    from profiles.library import get_template
+
+    template = get_template("samsung-galaxy-a54").model_dump()
+    template["display"]["width_px"] = 1440
+    template["display"]["height_px"] = 3200
+    report = validate_template(template)
+    assert not report.ok
+    assert any(issue.code == "sku_display" for issue in report.issues)

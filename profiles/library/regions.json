@@ -1,0 +1,14 @@
+{
+  "vn": {
+    "iso_country": "vn",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "locale": "vi-VN",
+    "mcc": "452",
+    "carriers": [
+      {"name": "MobiFone", "mnc": "01"},
+      {"name": "VinaPhone", "mnc": "02"},
+      {"name": "Viettel", "mnc": "04"},
+      {"name": "Vietnamobile", "mnc": "05"}
+    ]
+  }
+}
