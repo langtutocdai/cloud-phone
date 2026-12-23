@@ -4,7 +4,7 @@ Tóm tắt kế hoạch đã chốt. Chi tiết: `docs/`.
 
 ## 1. Phương án
 - **A** (chọn): Android ảo chạy container trên VPS ARM64 — **Redroid ARM64**.
-- **B**: phương án thay thế/đối chiếu (emulator x86 hoặc thuê thiết bị thật) — chỉ dùng nếu A không đạt yêu cầu ở PoC. Xem `docs/feasibility_architecture.md`.
+- **B**: self-hosted Redroid ARM64 + control-plane web/RBAC + streaming. **C** mới là hybrid với máy thật/cloud device cho iOS/Play Integrity Strong — chỉ dùng nếu A/B không đạt yêu cầu ở PoC. Xem `docs/feasibility_architecture.md`.
 
 ## 2. Kiến trúc
 - **Control plane**: FastAPI + Postgres + Redis (auth, RBAC, inventory, audit, cấp stream token).
