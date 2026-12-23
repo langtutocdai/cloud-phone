@@ -28,7 +28,7 @@ def test_agent_config_from_env_and_transport_resolution() -> None:
             "WORKER_CAPACITY_SLOTS": "10",
         }
     )
-    assert cfg.resolved_transport() == "ws"
+    assert cfg.resolved_transport() == "http"  # CP serves no WS endpoint
     assert cfg.ws_url() == "wss://cp.example.com/agent/ws"
     assert cfg.http_base_url() == "https://cp.example.com"
     assert "super-secret-token" not in repr(cfg)

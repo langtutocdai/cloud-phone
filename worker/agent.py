@@ -5,7 +5,11 @@ sends periodic heartbeats with container reconciliation info, receives jobs
 (create/start/stop/restart/reset/delete/snapshot/restore), executes them via
 DockerDriver + ProxyManager, and reports structured results + logs.
 
-Wire protocol (outbound WSS at `WSS /agent/ws` with `Authorization: Bearer <token>`):
+Transport: HTTP polling against the control plane's `/agent/*` API (the only agent API it serves).
+The WSS loop below is legacy: the control plane has no `/agent/ws` yet, so it runs only if
+CONTROLPLANE_TRANSPORT=ws is set explicitly.
+
+Legacy WSS wire protocol (`Authorization: Bearer <token>`):
   Worker -> CP:
     {"type": "register",   "worker": {...}}
     {"type": "heartbeat",  "worker_name": "...", "metrics": {...}, "devices": [...]}
@@ -16,11 +20,11 @@ Wire protocol (outbound WSS at `WSS /agent/ws` with `Authorization: Bearer <toke
     {"type": "ping"}
     {"type": "ack"}
 
-HTTP polling fallback (`CONTROLPLANE_TRANSPORT=http`):
-  POST {base}/api/workers/register
-  POST {base}/api/workers/heartbeat
-  GET  {base}/api/workers/jobs/next?worker=<name>
-  POST {base}/api/workers/jobs/{job_id}/result
+HTTP polling (default; bearer = agent token from `POST /api/workers`):
+  POST {base}/agent/register
+  POST {base}/agent/heartbeat          {"devices": [{"device_id", "state", "container_ref"}]}
+  POST {base}/agent/jobs/claim         {"max": 1} -> [job, ...]
+  POST {base}/agent/jobs/{id}/report   {"status", "error", "container_ref", "device_state", "result"}
 """
 
 from __future__ import annotations
@@ -35,6 +39,7 @@ import signal
 import socket
 import sys
 import time
+import uuid
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -68,15 +73,8 @@ class AgentConfig:
     data_dir: str = "/srv/cloudphone/instances"
 
     def resolved_transport(self) -> str:
-        t = self.transport.lower()
-        if t in ("ws", "wss"):
-            return "ws"
-        if t in ("http", "https"):
-            return "http"
-        lower_url = self.controlplane_url.lower()
-        if lower_url.startswith(("ws://", "wss://")) or lower_url.rstrip("/").endswith("/agent/ws"):
-            return "ws"
-        return "http"
+        # "auto" is http: the control plane serves no WebSocket endpoint.
+        return "ws" if self.transport.lower() in ("ws", "wss") else "http"
 
     def ws_url(self) -> str:
         url = self.controlplane_url.rstrip("/")
@@ -191,6 +189,32 @@ def collect_host_metrics(data_dir: str | Path = ".") -> dict[str, Any]:
     }
 
 
+# docker `State` -> control-plane device state (stopped|starting|running|stopping|error)
+DOCKER_TO_CP_STATE = {"running": "running", "created": "stopped", "exited": "stopped", "paused": "stopped",
+                      "restarting": "starting", "removing": "stopping", "dead": "error"}
+
+
+def cp_device_states(devices: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Driver list_devices() -> CP heartbeat `devices`; containers without a UUID device id are not CP's."""
+    out = []
+    for d in devices:
+        try:
+            dev_id = str(uuid.UUID(str(d.get("device_id"))))
+        except ValueError:
+            continue
+        out.append({"device_id": dev_id, "state": DOCKER_TO_CP_STATE.get(str(d.get("state")).lower(), "error"),
+                    "container_ref": d.get("container_name")})
+    return out
+
+
+def proxy_url_from_cp(proxy: Any) -> str | None:
+    """CP stores egress_proxy as {scheme, host, port, username?, credential_ref?}; passwords are never in it."""
+    if not isinstance(proxy, Mapping):
+        return proxy or None
+    user = f"{urllib.parse.quote(proxy['username'])}@" if proxy.get("username") else ""
+    return f"{proxy['scheme']}://{user}{proxy['host']}:{proxy['port']}"
+
+
 @dataclass(frozen=True)
 class JobResult:
     job_id: str
@@ -199,6 +223,13 @@ class JobResult:
     error: str | None = None
     logs: str = ""
     duration_ms: int = 0
+
+    def to_report(self) -> dict[str, Any]:
+        """Body for POST /agent/jobs/{id}/report."""
+        state = self.result.get("state")
+        return {"status": self.status, "error": (self.error or "")[:2000] or None,
+                "container_ref": self.result.get("container_name"),
+                "device_state": state if state in ("stopped", "running") else None, "result": self.result}
 
     def to_message(self) -> dict[str, Any]:
         payload = asdict(self)
@@ -339,7 +370,7 @@ class JobDispatcher:
         profile = to_driver_profile(payload.get("profile") or payload.get("spec"))
         identity = payload.get("identity")
         adb_port = int(payload["adb_port"]) if payload.get("adb_port") else self.allocate_adb_port()
-        proxy_url = payload.get("proxy_url") or payload.get("egress_proxy")
+        proxy_url = payload.get("proxy_url") or proxy_url_from_cp(payload.get("egress_proxy"))
         use_proxy = bool(payload.get("use_proxy") or proxy_url)
         sidecar_name: str | None = None
         proxy_info: dict[str, Any] | None = None
@@ -424,6 +455,9 @@ class WorkerAgent:
             },
         }
 
+    def build_http_heartbeat(self) -> dict[str, Any]:
+        return {"devices": cp_device_states(self.build_heartbeat_payload()["devices"])}
+
     def build_heartbeat_payload(self) -> dict[str, Any]:
         metrics = collect_host_metrics(self.config.data_dir)
         try:
@@ -477,15 +511,11 @@ class WorkerAgent:
 
     def http_poll_once(self) -> JobResult | None:
         """Fetch one queued job via HTTP and post its execution result back."""
-        q = urllib.parse.urlencode({"worker": self.config.worker_name})
-        status, data = self._http_request("GET", f"/api/workers/jobs/next?{q}")
-        if status == 204 or not data:
+        _, jobs = self._http_request("POST", "/agent/jobs/claim", {"max": 1})
+        if not jobs:
             return None
-        job = data.get("job") if "job" in data else data
-        if not job or not job.get("type"):
-            return None
-        res = self.dispatcher.dispatch(job)
-        self._http_request("POST", f"/api/workers/jobs/{res.job_id}/result", asdict(res))
+        res = self.dispatcher.dispatch(jobs[0])
+        self._http_request("POST", f"/agent/jobs/{res.job_id}/report", res.to_report())
         return res
 
     async def run_http_loop(self) -> None:
@@ -498,7 +528,7 @@ class WorkerAgent:
                     await asyncio.to_thread(
                         self._http_request,
                         "POST",
-                        "/api/workers/register",
+                        "/agent/register",
                         self.build_register_payload()["worker"],
                     )
                     registered = True
@@ -510,8 +540,8 @@ class WorkerAgent:
                     await asyncio.to_thread(
                         self._http_request,
                         "POST",
-                        "/api/workers/heartbeat",
-                        self.build_heartbeat_payload(),
+                        "/agent/heartbeat",
+                        self.build_http_heartbeat(),
                     )
                     last_hb = now
 

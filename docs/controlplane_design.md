@@ -429,7 +429,7 @@ Không heartbeat > 60 s → worker `offline`, máy trên đó hiển thị `unkn
 | `GET /api/workers`, `POST /api/workers` (cấp agent token), `POST /api/workers/{id}/drain` | `worker.manage` |
 | `GET /api/audit?actor=&device=&action=&from=&to=` | `audit.read` (lọc theo phạm vi) |
 | `GET /api/jobs/{id}` | người tạo job / admin |
-| `WSS /agent/ws` | agent token (mTLS hoặc bearer, chỉ từ mạng WireGuard) |
+| `POST /agent/{register,heartbeat,jobs/claim,jobs/{id}/report,stream/verify}` (hiện thực; `WSS /agent/ws` chưa làm) | agent token (mTLS hoặc bearer, chỉ từ mạng WireGuard) |
 | `POST /internal/sessions/{sid}/heartbeat` | chỉ gateway (mạng nội bộ + khóa dịch vụ) |
 | `WSS /stream/{worker}/ws` | stream token |
 

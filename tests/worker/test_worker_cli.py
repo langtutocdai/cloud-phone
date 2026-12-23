@@ -117,14 +117,15 @@ def test_cli_remote_login_create_assign_delete(tmp_path: Path) -> None:
     assert code == 0
     assert calls[-1][1] == "/api/assignments"
     assert calls[-1][2]["perms"] == ["view", "control"]
+    assert calls[-1][2]["device_ids"] == ["vn-01"]
 
     # 4. Delete device
     code, _ = run_cli(
-        ["--config", str(cfg_file), "device", "delete", "vn-01"],
+        ["--config", str(cfg_file), "device", "delete", "vn-01", "--confirm", "vn-01"],
         client_factory=factory,
     )
     assert code == 0
-    assert calls[-1][:2] == ("DELETE", "/api/devices/vn-01")
+    assert calls[-1][:2] == ("DELETE", "/api/devices/vn-01?confirm=vn-01")
 
 
 def test_cli_local_lifecycle_with_fake_runner(tmp_path: Path) -> None:

@@ -20,6 +20,7 @@ import json
 import os
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 from typing import Any, Callable, Mapping
@@ -164,6 +165,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_del = dev_sub.add_parser("delete", help="Delete a device")
     p_del.add_argument("device_id", help="Device ID or name")
+    p_del.add_argument("--confirm", default=None, help="Device name (default: looked up) for the CP confirm check")
     p_del.add_argument("--keep-data", action="store_true", help="Do not wipe /data directory (--local)")
 
     p_snap = dev_sub.add_parser("snapshot", help="Create a device snapshot")
@@ -327,17 +329,14 @@ def _execute_remote(
         return client.request("GET", "/api/capacity")
     if cmd == "create":
         profile_id, profile_dict = _load_profile_arg(args.profile)
-        body: dict[str, Any] = {"name": args.name}
-        if profile_id:
-            body["profile_id"] = profile_id
-        if profile_dict:
-            body["profile"] = profile_dict
-        if args.proxy_url:
-            body["egress_proxy"] = args.proxy_url
-        if args.ram_mb:
-            body["ram_mb"] = args.ram_mb
-        if args.cpu_cores:
-            body["cpu_cores"] = args.cpu_cores
+        if not profile_id:  # CP devices reference a stored profile (POST /api/profiles); inline specs are --local only
+            raise CliError("Remote create needs a CP profile UUID: --profile <profile_id>")
+        body: dict[str, Any] = {"name": args.name, "profile_id": profile_id}
+        if args.proxy_url:  # CP wants {scheme,host,port,username}; never a password
+            parse_upstream_url(args.proxy_url)  # validate only
+            pu = urllib.parse.urlparse(args.proxy_url)
+            body["egress_proxy"] = {"scheme": pu.scheme.lower(), "host": pu.hostname, "port": pu.port,
+                                    **({"username": urllib.parse.unquote(pu.username)} if pu.username else {})}
         return client.request("POST", "/api/devices", body)
     if cmd in ("start", "stop", "restart", "suspend"):
         return client.request("POST", f"/api/devices/{args.device_id}/{'reboot' if cmd == 'restart' else cmd}", {})
@@ -347,7 +346,9 @@ def _execute_remote(
             body["snapshot_name"] = args.snapshot
         return client.request("POST", f"/api/devices/{args.device_id}/reset", body)
     if cmd == "delete":
-        return client.request("DELETE", f"/api/devices/{args.device_id}")
+        # CP requires ?confirm=<device name>; fetch it unless the user passed --confirm
+        name = args.confirm or client.request("GET", f"/api/devices/{args.device_id}")["name"]
+        return client.request("DELETE", f"/api/devices/{args.device_id}?confirm={urllib.parse.quote(name, safe='')}")
     if cmd == "snapshot":
         return client.request(
             "POST",
@@ -367,7 +368,7 @@ def _execute_remote(
         return client.request(
             "POST",
             "/api/assignments",
-            {"device_id": args.device_id, "user_id": args.user_id, "perms": perms},
+            {"device_ids": [args.device_id], "user_id": args.user_id, "perms": perms},
         )
     raise CliError(f"Unsupported device subcommand: {cmd}")
 

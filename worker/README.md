@@ -49,8 +49,8 @@ docker compose -f deploy/docker-compose.worker.yml logs -f
 ```
 
 ### Giao thức kết nối Control Plane (`worker/agent.py`)
-- **Outbound WSS** (mặc định khi `CONTROLPLANE_URL=wss://.../agent/ws`): gửi `Authorization: Bearer <WORKER_TOKEN>`, tự đăng ký node (`register`), gửi `heartbeat` định kỳ kèm CPU/RAM/disk + danh sách container thực tế, nhận `job` (`device.create|start|stop|restart|reset|delete|snapshot|restore|logs|list`, `proxy.healthcheck`), trả `job_result` kèm log & thời gian chạy; tự reconnect với exponential backoff.
-- **HTTP Polling fallback** (`CONTROLPLANE_TRANSPORT=http`): gọi `POST /api/workers/register`, `POST /api/workers/heartbeat`, `GET /api/workers/jobs/next`, `POST /api/workers/jobs/{id}/result`.
+- **Outbound WSS** (legacy, chỉ khi đặt `CONTROLPLANE_TRANSPORT=ws`; Control Plane hiện CHƯA có endpoint `/agent/ws`): gửi `Authorization: Bearer <WORKER_TOKEN>`, tự đăng ký node (`register`), gửi `heartbeat` định kỳ kèm CPU/RAM/disk + danh sách container thực tế, nhận `job` (`device.create|start|stop|restart|reset|delete|snapshot|restore|logs|list`, `proxy.healthcheck`), trả `job_result` kèm log & thời gian chạy; tự reconnect với exponential backoff.
+- **HTTP polling (mặc định, khớp `server/controlplane/api_agent.py`)**: bearer = agent token từ `POST /api/workers`; gọi `POST /agent/register`, `POST /agent/heartbeat` (state docker được map về `stopped|starting|running|stopping|error`, bỏ container không phải UUID), `POST /agent/jobs/claim`, `POST /agent/jobs/{id}/report`. Job type CP gửi: `device.create|start|stop|reboot|reset|suspend|snapshot|restore|delete` (`restart` là alias của `reboot`).
 
 ## 4. Test nhanh 2 container Redroid ARM64 với 2 profile khác nhau
 
