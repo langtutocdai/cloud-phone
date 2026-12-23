@@ -281,7 +281,10 @@ class JobDispatcher:
         if job_type == "device.stop":
             logs.append(f"Stopping device {device_id}")
             return self.driver.stop(device_id)
-        if job_type == "device.restart":
+        if job_type == "device.suspend":
+            logs.append(f"Suspending device {device_id} (snapshot + free volume)")
+            return self.driver.suspend(device_id)
+        if job_type in ("device.restart", "device.reboot"):  # CP enqueues "reboot"
             logs.append(f"Restarting device {device_id}")
             return self.driver.restart(device_id)
         if job_type == "device.reset":

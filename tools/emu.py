@@ -151,8 +151,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_create.add_argument("--no-start", action="store_true", help="Create without starting immediately")
 
     dev_sub.add_parser("list", help="List devices")
+    dev_sub.add_parser("capacity", help="Show active/max pool usage (Control Plane)")
 
-    for verb in ("start", "stop", "restart"):
+    for verb in ("start", "stop", "restart", "suspend"):
         pv = dev_sub.add_parser(verb, help=f"{verb.capitalize()} a device")
         pv.add_argument("device_id", help="Device ID or name")
 
@@ -260,6 +261,8 @@ def _execute_local(
         return driver.stop(args.device_id)
     if cmd == "restart":
         return driver.restart(args.device_id)
+    if cmd == "suspend":
+        return driver.suspend(args.device_id)
     if cmd == "reset":
         return driver.reset(
             args.device_id,
@@ -320,6 +323,8 @@ def _execute_remote(
     cmd = args.device_cmd
     if cmd == "list":
         return client.request("GET", "/api/me/devices")
+    if cmd == "capacity":
+        return client.request("GET", "/api/capacity")
     if cmd == "create":
         profile_id, profile_dict = _load_profile_arg(args.profile)
         body: dict[str, Any] = {"name": args.name}
@@ -334,8 +339,8 @@ def _execute_remote(
         if args.cpu_cores:
             body["cpu_cores"] = args.cpu_cores
         return client.request("POST", "/api/devices", body)
-    if cmd in ("start", "stop", "restart"):
-        return client.request("POST", f"/api/devices/{args.device_id}/{cmd}", {})
+    if cmd in ("start", "stop", "restart", "suspend"):
+        return client.request("POST", f"/api/devices/{args.device_id}/{'reboot' if cmd == 'restart' else cmd}", {})
     if cmd == "reset":
         body = {"mode": "snapshot" if args.snapshot else "factory"}
         if args.snapshot:
@@ -346,7 +351,7 @@ def _execute_remote(
     if cmd == "snapshot":
         return client.request(
             "POST",
-            f"/api/devices/{args.device_id}/snapshots",
+            f"/api/devices/{args.device_id}/snapshot",
             {"name": args.snapshot_name},
         )
     if cmd == "restore":

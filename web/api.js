@@ -84,6 +84,7 @@
     mySessions() { return this.request("GET", "/api/me/sessions"); }
 
     // Devices & sessions
+    capacity() { return this.request("GET", "/api/capacity"); }
     listDevices() { return this.request("GET", "/api/devices"); }
     createDevice(payload) { return this.request("POST", "/api/devices", payload); }
     bulkCreateDevices(payload) { return this.request("POST", "/api/devices/bulk", payload); }

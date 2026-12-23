@@ -1,4 +1,6 @@
 """App factory. Run: uvicorn --factory controlplane.main:create_app  (env: see ../.env.example)."""
+import asyncio
+import contextlib
 import logging
 import secrets
 
@@ -6,7 +8,7 @@ from fastapi import FastAPI, Request
 from sqlalchemy import create_engine, select, text
 from sqlalchemy.orm import sessionmaker
 
-from . import api_admin, api_agent, api_auth, api_devices
+from . import api_admin, api_agent, api_auth, api_devices, pool
 from .access import PERMISSIONS, ROLE_SEED
 from .core import Settings, hash_password, make_kv
 from .models import Base, Permission, Role, User
@@ -50,7 +52,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     with SessionLocal() as db:
         seed(db, settings)
 
-    app = FastAPI(title="Cloud Phone control plane", version="0.1.0")
+    @contextlib.asynccontextmanager
+    async def lifespan(app: FastAPI):
+        task = asyncio.create_task(pool.sweep_loop(app)) if settings.idle_stop_minutes > 0 else None
+        yield
+        if task:
+            task.cancel()
+
+    app = FastAPI(title="Cloud Phone control plane", version="0.1.0", lifespan=lifespan)
     app.state.settings, app.state.engine, app.state.SessionLocal = settings, engine, SessionLocal
     app.state.kv = make_kv(settings.redis_url)
     for r in (api_auth.router, api_admin.router, api_devices.router, api_agent.router):

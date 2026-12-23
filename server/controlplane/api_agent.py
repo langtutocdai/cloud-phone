@@ -14,7 +14,7 @@ from .schemas import AgentHeartbeat, AgentRegister, ClaimIn, JobOut, JobReport, 
 router = APIRouter(prefix="/agent", tags=["agent"])
 
 DONE_STATE = {"device.start": "running", "device.reboot": "running", "device.reset": "running",
-              "device.stop": "stopped"}
+              "device.stop": "stopped", "device.suspend": "stopped", "device.restore": "stopped"}
 
 
 def current_worker(request: Request, db: Session = Depends(get_db)) -> WorkerNode:

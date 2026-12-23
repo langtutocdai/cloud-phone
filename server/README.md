@@ -33,3 +33,14 @@ Quy tắc: không thấy máy → **404** (kể cả máy tồn tại); thấy n
 - Alembic (đang `create_all`), audit hash chain/partition, 2FA TOTP, cookie + CSRF cho web UI.
 - Stream token đang HS256; design/roadmap yêu cầu Ed25519 — đổi ở Phase 2 khi có gateway.
 - Sinh IMEI/identity theo profile; control lock Redis; dọn assignment hết hạn định kỳ (hiện lọc lúc đọc).
+
+## On-demand pool
+
+Quota 429 (message in `detail`) when a start would exceed `MAX_ACTIVE_DEVICES_GLOBAL` / `MAX_ACTIVE_PER_USER`.
+Slots are held by `starting|running|resetting|stopping`; `stopped|error|deleted` release them.
+`GET /api/capacity` → `{active,max,user_active,user_max,idle_stop_minutes}`.
+Idle auto-stop: background loop (60 s) + lazy sweep on `GET /api/devices`, `/api/capacity` and before a refused start;
+idle = running, no open stream session, no session/job activity for `IDLE_STOP_MINUTES`.
+Endpoints: `POST /api/devices/{id}/start|stop|reboot|reset|suspend`, `/snapshot` `{name}`, `/restore` `{snapshot_name}`
+(restore leaves the device stopped). `suspend` = snapshot + free the `/data` volume; next `start` restores it.
+CLI: `python tools/emu.py device start|stop|suspend|snapshot|restore|capacity`.

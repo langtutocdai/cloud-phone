@@ -2,7 +2,7 @@ import uuid
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import AliasChoices, BaseModel, ConfigDict, Field, field_validator
 
 from .access import DEVICE_PERMS
 
@@ -140,6 +140,11 @@ class DeviceOut(BaseModel):
     egress_proxy: dict | None
     owner_group_id: uuid.UUID | None
     perms: list[str]
+
+
+class SnapshotIn(BaseModel):
+    """Snapshot name = path component on the worker, so keep it to the driver's safe-id charset."""
+    snapshot_name: str = Field("latest", pattern=r"^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,62}$", validation_alias=AliasChoices("snapshot_name", "name"))
 
 
 class SessionIn(BaseModel):

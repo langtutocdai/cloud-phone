@@ -25,6 +25,9 @@ class Settings:
     login_rate_limit: int = 10  # attempts per minute per ip+username
     max_failed_logins: int = 10  # then status=locked
     heartbeat_timeout: int = 60  # seconds without heartbeat => worker offline
+    max_active_devices_global: int = 5  # on-demand pool: devices starting/running at once; 0 = unlimited
+    max_active_per_user: int = 0  # same, per user who started the device; 0 = unlimited
+    idle_stop_minutes: int = 30  # running device with no open stream session this long is stopped; 0 = off
     admin_username: str = "admin"
     admin_password: str = field(default="", repr=False)
 
@@ -39,6 +42,9 @@ class Settings:
             session_ttl=int(e("SESSION_TTL", str(12 * 3600))),
             login_rate_limit=int(e("LOGIN_RATE_LIMIT", "10")),
             heartbeat_timeout=int(e("HEARTBEAT_TIMEOUT", "60")),
+            max_active_devices_global=int(e("MAX_ACTIVE_DEVICES_GLOBAL", "5")),
+            max_active_per_user=int(e("MAX_ACTIVE_PER_USER", "0")),
+            idle_stop_minutes=int(e("IDLE_STOP_MINUTES", "30")),
             admin_username=e("ADMIN_USERNAME", "admin"),
             admin_password=e("ADMIN_PASSWORD", ""),
         )
