@@ -90,9 +90,23 @@
   }
 
   // ---------------------------------------------------------------- My Devices
+  async function refreshCapacity() {
+    const el = $("pool-badge");
+    try {
+      const c = await api.capacity();
+      const full = c.max > 0 && c.active >= c.max;
+      el.textContent = `Đang chạy ${c.active}/${c.max > 0 ? c.max : "∞"}`;
+      el.className = "badge " + (full ? "badge-error" : "badge-running");
+      el.title = c.idle_stop_minutes > 0 ? `Máy rảnh ${c.idle_stop_minutes} phút sẽ tự tắt` : "";
+    } catch (err) {
+      el.textContent = "";
+    }
+  }
+
   async function loadMyDevices() {
     const grid = $("my-devices-grid");
     grid.innerHTML = `<div class="muted">Đang tải danh sách máy...</div>`;
+    refreshCapacity();
     try {
       const devices = await api.myDevices();
       if (!devices.length) {
@@ -105,6 +119,7 @@
         const canPower = perms.includes("power");
         const canReset = perms.includes("reset");
         const running = d.state === "running";
+        const transitional = d.state === "starting" || d.state === "stopping" || d.state === "resetting";
         return `
           <article class="device-card" data-device-id="${esc(d.id)}">
             <div class="device-card-head">
@@ -116,7 +131,7 @@
             <div class="row-gap">
               ${canControl ? `<button type="button" class="btn btn-primary btn-sm" data-open-mode="control" data-dev-id="${esc(d.id)}" data-dev-name="${esc(d.name)}" ${running ? "" : "disabled"}>Mở (Điều khiển)</button>` : ""}
               <button type="button" class="btn btn-secondary btn-sm" data-open-mode="view" data-dev-id="${esc(d.id)}" data-dev-name="${esc(d.name)}" ${running ? "" : "disabled"}>Xem (View)</button>
-              ${canPower && !running ? `<button type="button" class="btn btn-ghost btn-sm" data-dev-action="start" data-dev-id="${esc(d.id)}">Bật</button>` : ""}
+              ${canPower && !running ? `<button type="button" class="btn btn-ghost btn-sm" data-dev-action="start" data-dev-id="${esc(d.id)}" ${transitional ? "disabled" : ""}>Bật</button>` : ""}
               ${canPower && running ? `<button type="button" class="btn btn-ghost btn-sm" data-dev-action="stop" data-dev-id="${esc(d.id)}">Tắt</button>` : ""}
               ${canReset ? `<button type="button" class="btn btn-ghost btn-sm" data-dev-action="reset" data-dev-id="${esc(d.id)}">Reset</button>` : ""}
             </div>

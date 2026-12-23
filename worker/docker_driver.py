@@ -395,6 +395,28 @@ def _safe_extract_tar(tar: tarfile.TarFile, target_dir: Path) -> None:
     tar.extractall(target_dir)
 
 
+SUSPEND_SNAPSHOT = "suspend"
+# shortcut: restore needs ~2 copies of the extracted data (tmp dir + copytree); 4x archive size is a heuristic
+# for zstd/gzip expansion — use real `tar --list` sizes if this under/over-estimates in practice.
+_RESTORE_SPACE_FACTOR = 4
+
+
+def _dir_size(path: Path) -> int:
+    return sum(f.stat().st_size for f in path.rglob("*") if f.is_file() and not f.is_symlink())
+
+
+def _ensure_free_space(path: Path, needed: int, what: str) -> None:
+    """Fail early with a readable message instead of a half-written archive on a full disk."""
+    probe = path
+    while not probe.exists() and probe != probe.parent:
+        probe = probe.parent
+    free = shutil.disk_usage(probe).free
+    if free < needed:
+        raise DockerDriverError(
+            f"Không đủ dung lượng cho {what}: cần ~{needed // 2**20} MB, còn {free // 2**20} MB tại {probe}"
+        )
+
+
 def _sha256_file(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as fh:
@@ -497,10 +519,45 @@ class DockerDriver:
             "state": "running" if start else "stopped",
         }
 
+    def _archive_for(self, safe_id: str, snap: str) -> Path | None:
+        for ext in (".tar.zst", ".tar.gz"):
+            p = self.snapshot_dir / safe_id / f"{snap}{ext}"
+            if p.exists():
+                return p
+        return None
+
+    def is_suspended(self, device_id: str) -> bool:
+        """/data volume was released by suspend(): no data dir (or empty) and a suspend archive exists."""
+        safe_id = validate_safe_id(device_id)
+        data = self.device_data_path(safe_id)
+        empty = not data.exists() or not any(data.iterdir())
+        return empty and self._archive_for(safe_id, SUSPEND_SNAPSHOT) is not None
+
     def start(self, device_id: str) -> dict[str, Any]:
         cname = self.container_name(device_id)
+        resumed = False
+        if self.is_suspended(device_id):  # one cheap stat/iterdir on the normal path
+            res = self.restore(device_id, SUSPEND_SNAPSHOT, restart=False)
+            archive = Path(res["location"])
+            archive.unlink(missing_ok=True)  # suspend archive is a temp volume, not a user snapshot
+            resumed = True
         self._run(["docker", "start", cname], timeout=60)
-        return {"device_id": device_id, "container_name": cname, "state": "running"}
+        return {"device_id": device_id, "container_name": cname, "state": "running", "resumed": resumed}
+
+    def suspend(self, device_id: str) -> dict[str, Any]:
+        """Archive /data, stop the container and free the volume. start() restores it transparently."""
+        safe_id = validate_safe_id(device_id)
+        cname = self.container_name(safe_id)
+        data_path = self.device_data_path(safe_id)
+        if not data_path.exists():
+            raise DockerDriverError(f"Device {safe_id} has no data to suspend (already suspended?)")
+        self._run(["docker", "stop", "-t", "15", cname], timeout=45, check=False)
+        snap = self.snapshot(safe_id, SUSPEND_SNAPSHOT, stop_during_snapshot=False)
+        if snap["size_bytes"] <= 0:
+            raise DockerDriverError("Suspend archive is empty; volume kept")
+        shutil.rmtree(data_path)  # only after the archive is complete and non-empty
+        return {"device_id": safe_id, "container_name": cname, "state": "stopped", "suspended": True,
+                "location": snap["location"], "size_bytes": snap["size_bytes"]}
 
     def stop(self, device_id: str, timeout_sec: int = 15) -> dict[str, Any]:
         cname = self.container_name(device_id)
@@ -584,6 +641,10 @@ class DockerDriver:
         if not data_path.exists():
             raise DockerDriverError(f"Data directory does not exist for {safe_id}: {data_path}")
 
+        snap_dir = self.snapshot_dir / safe_id
+        # upper bound: archive <= raw size; checked before stopping the phone so a full disk never costs uptime
+        _ensure_free_space(snap_dir, _dir_size(data_path), f"snapshot {safe_snap!r}")
+
         was_running = False
         if stop_during_snapshot:
             info = self.inspect(safe_id)
@@ -591,22 +652,27 @@ class DockerDriver:
             if was_running:
                 self.stop(safe_id)
 
-        snap_dir = self.snapshot_dir / safe_id
         snap_dir.mkdir(parents=True, exist_ok=True)
 
+        archive = tmp_archive = None
         try:
             use_zstd = shutil.which("tar") and shutil.which("zstd")
+            archive = snap_dir / (f"{safe_snap}.tar.zst" if use_zstd else f"{safe_snap}.tar.gz")
+            tmp_archive = archive.with_name(archive.name + ".part")  # atomic: never leave a truncated snapshot
             if use_zstd:
-                archive = snap_dir / f"{safe_snap}.tar.zst"
                 self._run(
-                    ["tar", "--zstd", "-cf", str(archive), "-C", str(data_path), "."],
+                    ["tar", "--zstd", "-cf", str(tmp_archive), "-C", str(data_path), "."],
                     timeout=300,
                 )
             else:
-                archive = snap_dir / f"{safe_snap}.tar.gz"
-                with tarfile.open(archive, "w:gz") as tf:
+                with tarfile.open(tmp_archive, "w:gz") as tf:
                     for item in sorted(data_path.iterdir()):
                         tf.add(item, arcname=item.name)
+            tmp_archive.replace(archive)
+        except BaseException:
+            if tmp_archive is not None:
+                tmp_archive.unlink(missing_ok=True)
+            raise
         finally:
             if was_running:
                 self.start(safe_id)
@@ -642,9 +708,11 @@ class DockerDriver:
         else:
             raise DockerDriverError(f"Snapshot {safe_snap!r} not found for device {safe_id!r}")
 
-        self._run(["docker", "stop", "-t", "10", cname], timeout=30, check=False)
         data_path = self.device_data_path(safe_id)
         data_path.parent.mkdir(parents=True, exist_ok=True)
+        _ensure_free_space(data_path.parent, archive.stat().st_size * _RESTORE_SPACE_FACTOR,
+                           f"restore {safe_snap!r}")
+        self._run(["docker", "stop", "-t", "10", cname], timeout=30, check=False)
 
         # Extract into a sibling temp directory first so a failed restore doesn't corrupt /data.
         with tempfile.TemporaryDirectory(prefix="restore-", dir=str(data_path.parent)) as tmp:
