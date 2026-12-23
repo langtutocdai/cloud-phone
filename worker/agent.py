@@ -44,6 +44,7 @@ from typing import Any, Mapping
 
 from worker import __version__
 from worker.docker_driver import DockerDriver, DockerDriverError, parse_device_profile
+from worker.profile_apply import to_driver_profile
 from worker.proxy import ProxyError, ProxyManager
 
 log = logging.getLogger("cloudphone.worker.agent")
@@ -332,7 +333,7 @@ class JobDispatcher:
         payload: dict[str, Any],
         logs: list[str],
     ) -> dict[str, Any]:
-        profile = payload.get("profile") or payload.get("spec")
+        profile = to_driver_profile(payload.get("profile") or payload.get("spec"))
         identity = payload.get("identity")
         adb_port = int(payload["adb_port"]) if payload.get("adb_port") else self.allocate_adb_port()
         proxy_url = payload.get("proxy_url") or payload.get("egress_proxy")
