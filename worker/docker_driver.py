@@ -207,6 +207,8 @@ def parse_device_profile(
         "gsm.sim.operator.iso-country": country_iso.lower() if isinstance(country_iso, str) else None,
         "ro.kernel.qemu": "0",
     }
+    # Realism layer (worker/profile_apply.py) passes a full, pre-validated prop map here.
+    raw_props.update(data.get("extra_props") or {})
 
     boot_props: dict[str, str] = {}
     for key, val in raw_props.items():
