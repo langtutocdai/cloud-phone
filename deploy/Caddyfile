@@ -1,0 +1,30 @@
+# Replace `:80` with your domain (e.g. `cp.example.com`) for automatic HTTPS/WSS via Let's Encrypt.
+:80 {
+	encode gzip
+
+	handle /api/* {
+		reverse_proxy api:8000
+	}
+
+	handle /agent/* {
+		reverse_proxy api:8000
+	}
+
+	handle /healthz {
+		reverse_proxy api:8000
+	}
+
+	handle /stream/* {
+		reverse_proxy gateway:8080
+	}
+
+	handle /gateway/healthz {
+		rewrite * /healthz
+		reverse_proxy gateway:8080
+	}
+
+	handle {
+		root * /srv/web
+		file_server
+	}
+}

@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloud Phone — Quản lý & Điều khiển</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Login View -->
+  <main id="view-login" class="login-shell">
+    <section class="login-card">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <div>
+          <h1>Cloud Phone</h1>
+          <p class="muted">Điều khiển máy Android ảo phân quyền theo người dùng</p>
+        </div>
+      </div>
+
+      <form id="login-form" class="stack">
+        <label class="field">
+          <span>Tên đăng nhập</span>
+          <input id="login-username" name="username" type="text" autocomplete="username" required placeholder="admin">
+        </label>
+        <label class="field">
+          <span>Mật khẩu</span>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required placeholder="••••••••">
+        </label>
+
+        <details class="advanced-box">
+          <summary>Cấu hình nâng cao (API / Gateway URL)</summary>
+          <div class="stack-sm">
+            <label class="field">
+              <span>Control Plane API Base (để trống = cùng origin)</span>
+              <input id="cfg-api-base" type="text" placeholder="http://127.0.0.1:8000">
+            </label>
+            <label class="field">
+              <span>Gateway Base (để trống = cùng origin)</span>
+              <input id="cfg-gw-base" type="text" placeholder="http://127.0.0.1:8080">
+            </label>
+          </div>
+        </details>
+
+        <div id="login-error" class="alert alert-error hidden"></div>
+        <button id="login-submit" type="submit" class="btn btn-primary btn-full">Đăng nhập</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Authenticated App Shell -->
+  <div id="view-app" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="brand-dot"></span>
+        <strong>Cloud Phone</strong>
+        <nav class="main-nav">
+          <button type="button" class="nav-btn active" data-page="my-devices">Máy của tôi</button>
+          <button type="button" id="nav-admin-btn" class="nav-btn hidden" data-page="admin">Quản trị</button>
+        </nav>
+      </div>
+      <div class="topbar-right">
+        <span id="user-badge" class="user-badge"></span>
+        <button type="button" id="logout-btn" class="btn btn-ghost btn-sm">Đăng xuất</button>
+      </div>
+    </header>
+
+    <!-- Page: My Devices -->
+    <section id="page-my-devices" class="page">
+      <div class="page-head">
+        <div>
+          <h2>Máy của tôi</h2>
+          <p class="muted">Chỉ hiển thị máy ảo được giao cho tài khoản của bạn.</p>
+        </div>
+        <button type="button" id="refresh-my-devices" class="btn btn-secondary">Làm mới</button>
+      </div>
+      <div id="my-devices-grid" class="device-grid"></div>
+    </section>
+
+    <!-- Page: Stream Viewer -->
+    <section id="page-stream" class="page hidden">
+      <div class="page-head">
+        <div class="stream-title-row">
+          <button type="button" id="stream-back-btn" class="btn btn-ghost btn-sm">← Quay lại</button>
+          <h2 id="stream-device-name">Thiết bị</h2>
+          <span id="stream-mode-badge" class="badge">VIEW</span>
+          <span id="stream-status-badge" class="badge badge-muted">Đang kết nối...</span>
+        </div>
+        <div class="row-gap">
+          <span id="stream-stats" class="mono muted">0 frames · 0 KB</span>
+          <button type="button" id="stream-close-btn" class="btn btn-danger btn-sm">Đóng phiên</button>
+        </div>
+      </div>
+
+      <div class="stream-layout">
+        <div class="phone-stage">
+          <canvas id="stream-canvas" width="360" height="640"></canvas>
+        </div>
+
+        <aside class="stream-sidebar">
+          <div class="card stack-sm">
+            <h3>Điều khiển nhanh</h3>
+            <div class="tool-grid" id="stream-controls">
+              <button type="button" class="btn btn-secondary btn-sm" data-action="home">Home</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-action="back">Back</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-action="recent">Recent</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-action="rotate">Xoay</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-action="volume_up">Âm +</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-action="volume_down">Âm -</button>
+            </div>
+            <form id="stream-text-form" class="row-gap">
+              <input id="stream-text-input" type="text" placeholder="Gửi văn bản tới máy..." autocomplete="off">
+              <button type="submit" class="btn btn-primary btn-sm">Gửi</button>
+            </form>
+            <p id="stream-readonly-note" class="muted hidden">
+              Chế độ chỉ xem (view-only): mọi thao tác chạm/phím bị tắt ở cả UI và gateway.
+            </p>
+          </div>
+
+          <div class="card stack-sm">
+            <h3>Thông tin phiên</h3>
+            <dl class="meta-list" id="stream-meta"></dl>
+          </div>
+
+          <div class="card stack-sm">
+            <h3>Nhật ký kết nối</h3>
+            <pre id="stream-log" class="log-box"></pre>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Page: Admin -->
+    <section id="page-admin" class="page hidden">
+      <div class="page-head">
+        <div>
+          <h2>Quản trị hệ thống</h2>
+          <p class="muted">Quản lý người dùng, máy ảo, hồ sơ thiết bị, gán máy, workers và nhật ký audit.</p>
+        </div>
+        <button type="button" id="admin-refresh-btn" class="btn btn-secondary">Tải lại tab</button>
+      </div>
+
+      <div class="tabs" id="admin-tabs">
+        <button type="button" class="tab-btn active" data-tab="users">Người dùng</button>
+        <button type="button" class="tab-btn" data-tab="devices">Máy ảo</button>
+        <button type="button" class="tab-btn" data-tab="profiles">Profiles</button>
+        <button type="button" class="tab-btn" data-tab="assignments">Gán máy</button>
+        <button type="button" class="tab-btn" data-tab="workers">Workers</button>
+        <button type="button" class="tab-btn" data-tab="audit">Audit</button>
+      </div>
+
+      <!-- Admin Tab: Users -->
+      <div class="tab-panel" id="tab-users">
+        <div class="card stack">
+          <h3>Tạo người dùng mới</h3>
+          <form id="form-create-user" class="form-grid">
+            <input name="username" type="text" placeholder="username (vd: nv_an)" required minlength="3">
+            <input name="display_name" type="text" placeholder="Tên hiển thị">
+            <input name="password" type="password" placeholder="Mật khẩu (>= 8 ký tự)" required minlength="8">
+            <select name="role">
+              <option value="operator">operator</option>
+              <option value="viewer">viewer</option>
+              <option value="manager">manager</option>
+              <option value="admin">admin</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Tạo user</button>
+          </form>
+        </div>
+        <div class="card table-wrap">
+          <table>
+            <thead>
+              <tr><th>Username</th><th>Hiển thị</th><th>Vai trò</th><th>Trạng thái</th><th>Đăng nhập cuối</th><th>Thao tác</th></tr>
+            </thead>
+            <tbody id="tbody-users"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Admin Tab: Devices -->
+      <div class="tab-panel hidden" id="tab-devices">
+        <div class="card stack">
+          <h3>Tạo máy ảo (đơn lẻ hoặc hàng loạt)</h3>
+          <form id="form-create-device" class="form-grid">
+            <input name="name" type="text" placeholder="Tên hoặc tiền tố (vd: VN-A54-)" required>
+            <select name="profile_id" id="dev-profile-select" required></select>
+            <select name="worker_id" id="dev-worker-select"><option value="">Worker: Tự động</option></select>
+            <input name="count" type="number" min="1" max="50" value="1" title="Số lượng (1 = tạo đơn, >1 = bulk)">
+            <label class="check-inline"><input name="start" type="checkbox"> Bật ngay</label>
+            <button type="submit" class="btn btn-primary">Tạo máy</button>
+          </form>
+        </div>
+        <div class="card table-wrap">
+          <table>
+            <thead>
+              <tr><th>Tên</th><th>Trạng thái</th><th>Worker</th><th>Quyền</th><th>Thao tác</th></tr>
+            </thead>
+            <tbody id="tbody-devices"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Admin Tab: Profiles -->
+      <div class="tab-panel hidden" id="tab-profiles">
+        <div class="card stack">
+          <h3>Tạo Device Profile</h3>
+          <form id="form-create-profile" class="stack-sm">
+            <div class="form-grid">
+              <input name="name" type="text" placeholder="Tên profile (vd: Samsung A54 VN)" required>
+              <input name="android_version" type="text" value="13" placeholder="Android version" required>
+              <button type="submit" class="btn btn-primary">Tạo profile</button>
+            </div>
+            <textarea name="spec" rows="5" class="mono" required>{"build":{"brand":"samsung","manufacturer":"samsung","model":"SM-A546E","device":"a54x"},"display":{"width":1080,"height":2340,"dpi":403,"refresh_hz":60},"locale":{"lang":"vi-VN","timezone":"Asia/Ho_Chi_Minh"}}</textarea>
+          </form>
+        </div>
+        <div class="card table-wrap">
+          <table>
+            <thead>
+              <tr><th>Tên</th><th>Android</th><th>Model</th><th>Phiên bản</th><th>Thao tác</th></tr>
+            </thead>
+            <tbody id="tbody-profiles"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Admin Tab: Assignments -->
+      <div class="tab-panel hidden" id="tab-assignments">
+        <div class="card stack">
+          <h3>Gán nhiều máy cho người dùng</h3>
+          <form id="form-assign-bulk" class="stack">
+            <div class="form-grid">
+              <label class="field">
+                <span>Người nhận</span>
+                <select name="user_id" id="assign-user-select" required></select>
+              </label>
+              <div class="field">
+                <span>Quyền cấp phát (view luôn đi kèm)</span>
+                <div class="perm-checks">
+                  <label><input type="checkbox" name="perm" value="view" checked disabled> view</label>
+                  <label><input type="checkbox" name="perm" value="control" checked> control</label>
+                  <label><input type="checkbox" name="perm" value="power"> power</label>
+                  <label><input type="checkbox" name="perm" value="reset"> reset</label>
+                  <label><input type="checkbox" name="perm" value="install"> install</label>
+                  <label><input type="checkbox" name="perm" value="adb"> adb</label>
+                  <label><input type="checkbox" name="perm" value="file"> file</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="row-between">
+                <span>Chọn máy ảo (có thể chọn nhiều máy)</span>
+                <div class="row-gap">
+                  <button type="button" id="assign-select-all" class="btn btn-ghost btn-sm">Chọn hết</button>
+                  <button type="button" id="assign-clear-all" class="btn btn-ghost btn-sm">Bỏ chọn</button>
+                </div>
+              </div>
+              <div id="assign-device-picker" class="picker-grid"></div>
+            </div>
+
+            <div>
+              <button type="submit" class="btn btn-primary">Gán các máy đã chọn</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card table-wrap">
+          <h3>Danh sách gán máy hiện tại</h3>
+          <table>
+            <thead>
+              <tr><th>Máy ảo</th><th>Người dùng / Nhóm</th><th>Quyền</th><th>Ngày cấp</th><th>Thao tác</th></tr>
+            </thead>
+            <tbody id="tbody-assignments"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Admin Tab: Workers -->
+      <div class="tab-panel hidden" id="tab-workers">
+        <div class="card stack">
+          <h3>Đăng ký Worker mới</h3>
+          <form id="form-create-worker" class="form-grid">
+            <input name="name" type="text" placeholder="Tên worker (vd: wk-01)" required>
+            <input name="address" type="text" placeholder="Địa chỉ IP (vd: 10.10.0.2)">
+            <select name="backend">
+              <option value="redroid">redroid</option>
+              <option value="avd">avd</option>
+              <option value="cuttlefish">cuttlefish</option>
+            </select>
+            <input name="capacity_slots" type="number" min="1" max="500" value="10">
+            <button type="submit" class="btn btn-primary">Đăng ký</button>
+          </form>
+          <div id="worker-token-box" class="alert alert-warn hidden"></div>
+        </div>
+        <div class="card table-wrap">
+          <table>
+            <thead>
+              <tr><th>Tên</th><th>Địa chỉ</th><th>Backend</th><th>Slots</th><th>Trạng thái</th><th>Heartbeat cuối</th><th>Thao tác</th></tr>
+            </thead>
+            <tbody id="tbody-workers"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Admin Tab: Audit -->
+      <div class="tab-panel hidden" id="tab-audit">
+        <div class="card">
+          <form id="form-audit-filter" class="form-grid">
+            <input name="action" type="text" placeholder="Lọc action (vd: assignment.grant)">
+            <select name="result">
+              <option value="">Tất cả kết quả</option>
+              <option value="success">success</option>
+              <option value="denied">denied</option>
+              <option value="error">error</option>
+            </select>
+            <input name="limit" type="number" min="1" max="500" value="100">
+            <button type="submit" class="btn btn-primary">Lọc audit</button>
+          </form>
+        </div>
+        <div class="card table-wrap">
+          <table>
+            <thead>
+              <tr><th>Thời gian</th><th>Action</th><th>Kết quả</th><th>Actor IP</th><th>Target</th><th>Chi tiết</th></tr>
+            </thead>
+            <tbody id="tbody-audit"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="./api.js"></script>
+  <script src="./stream.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
