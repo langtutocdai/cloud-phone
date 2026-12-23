@@ -92,6 +92,7 @@ def _identity_bundle(
     template: DeviceTemplate,
     rng: random.Random,
     instance_id: str,
+    carrier: dict[str, str],
 ) -> dict:
     serial = _serial(rng, template.serial_family)
     wifi_mac = _local_unicast_mac(rng)
@@ -109,9 +110,10 @@ def _identity_bundle(
         if template.radio.cdma:
             meid = _meid(rng)
         android_id = _hex(rng, 16)
-        carrier = template.network_default
-        imsi = carrier.mcc + carrier.mnc.zfill(2) + _digits(rng, 10)
-        iccid = make_iccid("8984" + carrier.mnc.zfill(2) + _digits(rng, 13))
+        mcc = carrier["mcc"]
+        mnc = carrier["mnc"].zfill(2)
+        imsi = mcc + mnc + _digits(rng, 10)
+        iccid = make_iccid("8984" + mnc + _digits(rng, 13))
     else:
         imei = make_imei(template.tac, _digits(rng, 6))
         if template.radio.dual_sim:
@@ -164,13 +166,14 @@ def generate_profile(
         last_error = "unable to allocate unique identity"
         for attempt in range(_MAX_ATTEMPTS):
             rng = _rng(seed_hex, attempt)
-            bundle = _identity_bundle(template, rng, inst)
+            net = _pick_carrier(rng, region)
+            bundle = _identity_bundle(template, rng, inst, net)
             if store:
                 hit = store.collision(bundle)
                 if hit:
                     last_error = f"identity collision on {hit}"
                     continue
-            profile = _assemble(template, seed_hex, inst, region, created_at, bundle, rng)
+            profile = _assemble(template, seed_hex, inst, created_at, bundle, net)
             if store:
                 store.insert(
                     {
@@ -201,20 +204,19 @@ def _rebuild_from_seed(
     created_at: str,
 ) -> DeviceProfile:
     rng = _rng(seed_hex, 0)
-    bundle = _identity_bundle(template, rng, instance_id)
-    return _assemble(template, seed_hex, instance_id, region, created_at, bundle, rng)
+    net = _pick_carrier(rng, region)
+    bundle = _identity_bundle(template, rng, instance_id, net)
+    return _assemble(template, seed_hex, instance_id, created_at, bundle, net)
 
 
 def _assemble(
     template: DeviceTemplate,
     seed_hex: str,
     instance_id: str,
-    region: str,
     created_at: str,
     bundle: dict,
-    rng: random.Random,
+    net: dict[str, str],
 ) -> DeviceProfile:
-    net = _pick_carrier(rng, region)
     profile = {
         "schema_version": "1.0",
         "profile_id": f"prof-{instance_id}",
@@ -260,6 +262,8 @@ def _assemble(
         },
         "firmware": template.firmware.model_dump(),
         "sources": list(template.sources),
+        "redroid_image": template.redroid_image,
+        "redroid_image_exact": template.redroid_image_exact,
         "created_at": created_at,
     }
     return validate_profile_dict(profile)

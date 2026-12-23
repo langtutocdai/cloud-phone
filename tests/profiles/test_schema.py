@@ -15,6 +15,9 @@ def test_every_template_validates():
             assert parsed["device"] == template.device
             assert parsed["release"] == template.os.release
             assert template.os.sdk_int in {33, 34, 35, 36, 37}
+            assert template.redroid_image
+            assert template.os.release in template.redroid_image
+            assert template.redroid_image_exact is True
 
 
 def test_schema_rejects_bad_tac():

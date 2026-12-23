@@ -103,7 +103,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "samsung-galaxy-a15",
@@ -204,7 +206,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "samsung-galaxy-a16",
@@ -305,7 +309,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "samsung-galaxy-a16-5g",
@@ -406,7 +412,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "samsung-galaxy-a24",
@@ -507,7 +515,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "samsung-galaxy-a25",
@@ -608,7 +618,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "samsung-galaxy-a33",
@@ -709,7 +721,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "samsung-galaxy-a34",
@@ -810,7 +824,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "samsung-galaxy-a35",
@@ -911,7 +927,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "samsung-galaxy-a52s",
@@ -1012,7 +1030,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "samsung-galaxy-a53",
@@ -1113,7 +1133,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "samsung-galaxy-a54",
@@ -1214,7 +1236,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "samsung-galaxy-a55",
@@ -1315,7 +1339,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "samsung-galaxy-a56",
@@ -1416,7 +1442,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "samsung-galaxy-a73",
@@ -1517,7 +1545,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "samsung-galaxy-m34",
@@ -1618,7 +1648,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "samsung-galaxy-s21-fe",
@@ -1720,7 +1752,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "samsung-galaxy-s22",
@@ -1822,7 +1856,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "samsung-galaxy-s22-plus",
@@ -1924,7 +1960,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "samsung-galaxy-s22-ultra",
@@ -2026,7 +2064,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "samsung-galaxy-s23",
@@ -2128,7 +2168,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "samsung-galaxy-s23-plus",
@@ -2230,7 +2272,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "samsung-galaxy-s23-ultra",
@@ -2332,7 +2376,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "samsung-galaxy-s23-fe",
@@ -2434,7 +2480,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "samsung-galaxy-s24",
@@ -2536,7 +2584,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "samsung-galaxy-s24-plus",
@@ -2638,7 +2688,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "samsung-galaxy-s24-ultra",
@@ -2740,7 +2792,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "samsung-galaxy-s24-fe",
@@ -2842,7 +2896,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "samsung-galaxy-s25",
@@ -2944,7 +3000,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "samsung-galaxy-s25-plus",
@@ -3046,7 +3104,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "samsung-galaxy-s25-ultra",
@@ -3148,7 +3208,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "samsung-galaxy-z-flip5",
@@ -3250,7 +3312,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "samsung-galaxy-z-flip6",
@@ -3352,7 +3416,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "samsung-galaxy-z-fold5",
@@ -3454,7 +3520,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "redmi-note-12",
@@ -3555,7 +3623,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "redmi-note-13",
@@ -3656,7 +3726,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "redmi-note-13-pro-5g",
@@ -3757,7 +3829,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "redmi-note-13-pro-plus",
@@ -3858,7 +3932,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "redmi-note-14-pro-5g",
@@ -3959,7 +4035,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "redmi-13c",
@@ -4060,7 +4138,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "redmi-14c",
@@ -4161,7 +4241,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "xiaomi-13",
@@ -4263,7 +4345,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "xiaomi-14",
@@ -4365,7 +4449,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "xiaomi-14t",
@@ -4467,7 +4553,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "xiaomi-15",
@@ -4569,7 +4657,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "xiaomi-13t",
@@ -4671,7 +4761,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "poco-x5-pro",
@@ -4772,7 +4864,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "poco-x6-pro",
@@ -4873,7 +4967,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "poco-f5",
@@ -4974,7 +5070,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "poco-f6",
@@ -5075,7 +5173,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "poco-x6",
@@ -5176,7 +5276,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "poco-m6-pro",
@@ -5277,7 +5379,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "redmi-note-12-pro-5g",
@@ -5378,7 +5482,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "xiaomi-12",
@@ -5480,7 +5586,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "google-pixel-6",
@@ -5582,7 +5690,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "google-pixel-6a",
@@ -5684,7 +5794,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "google-pixel-7",
@@ -5786,7 +5898,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "google-pixel-7-pro",
@@ -5888,7 +6002,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "google-pixel-7a",
@@ -5990,7 +6106,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "google-pixel-8",
@@ -6092,7 +6210,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "google-pixel-8a",
@@ -6194,7 +6314,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "google-pixel-8-pro",
@@ -6296,7 +6418,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "google-pixel-9",
@@ -6398,7 +6522,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "google-pixel-9a",
@@ -6500,7 +6626,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "google-pixel-9-pro",
@@ -6602,7 +6730,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "google-pixel-9-pro-xl",
@@ -6704,7 +6834,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "oppo-reno11",
@@ -6805,7 +6937,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "oppo-reno10",
@@ -6906,7 +7040,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "oppo-reno12",
@@ -7007,7 +7143,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "oppo-a78",
@@ -7108,7 +7246,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:14.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "oppo-a58",
@@ -7209,7 +7349,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:14.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "oppo-a60",
@@ -7310,7 +7452,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "oppo-find-x5",
@@ -7412,7 +7556,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "oppo-reno8-t",
@@ -7513,7 +7659,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:14.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "oppo-a18",
@@ -7614,7 +7762,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:14.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "oppo-reno13",
@@ -7715,7 +7865,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "vivo-y36",
@@ -7816,7 +7968,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:14.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "vivo-y28",
@@ -7917,7 +8071,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "vivo-v29",
@@ -8018,7 +8174,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "vivo-v30",
@@ -8119,7 +8277,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "vivo-v40",
@@ -8220,7 +8380,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "vivo-y100",
@@ -8321,7 +8483,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "vivo-x100",
@@ -8423,7 +8587,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "vivo-y17s",
@@ -8524,7 +8690,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:14.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "realme-11-pro",
@@ -8625,7 +8793,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "realme-12-pro",
@@ -8726,7 +8896,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "realme-c55",
@@ -8827,7 +8999,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:14.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "realme-c67",
@@ -8928,7 +9102,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "realme-13-pro",
@@ -9029,7 +9205,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "realme-narzo-70",
@@ -9130,7 +9308,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "realme-10",
@@ -9231,7 +9411,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:14.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "realme-gt-neo-3",
@@ -9332,7 +9514,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:14.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "oneplus-11",
@@ -9434,7 +9618,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "oneplus-12",
@@ -9536,7 +9722,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "oneplus-12r",
@@ -9638,7 +9826,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "oneplus-nord-3",
@@ -9739,7 +9929,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "oneplus-nord-ce3",
@@ -9840,7 +10032,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "oneplus-13",
@@ -9942,7 +10136,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "oneplus-nord-4",
@@ -10043,7 +10239,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "oneplus-10t",
@@ -10145,7 +10343,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "moto-g54",
@@ -10246,7 +10446,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "moto-g84",
@@ -10347,7 +10549,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "moto-g34",
@@ -10448,7 +10652,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "moto-g85",
@@ -10549,7 +10755,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "moto-edge-40",
@@ -10651,7 +10859,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "moto-edge-50-fusion",
@@ -10752,7 +10962,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "moto-g24",
@@ -10853,7 +11065,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:14.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "moto-razr-40",
@@ -10955,7 +11169,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "samsung-galaxy-a05s",
@@ -11056,7 +11272,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "samsung-galaxy-a06",
@@ -11157,7 +11375,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:16.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "redmi-12",
@@ -11258,7 +11478,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "poco-c65",
@@ -11359,7 +11581,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "oppo-a79",
@@ -11460,7 +11684,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:14.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "vivo-v27",
@@ -11561,7 +11787,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "realme-11",
@@ -11662,7 +11890,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:14.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "oneplus-nord-ce4",
@@ -11763,7 +11993,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": "redroid/redroid:15.0.0_64only-latest",
+      "redroid_image_exact": true
     },
     {
       "template_id": "apple-iphone-15",
@@ -11863,7 +12095,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": null,
+      "redroid_image_exact": null
     },
     {
       "template_id": "apple-iphone-16",
@@ -11963,7 +12197,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": null,
+      "redroid_image_exact": null
     },
     {
       "template_id": "apple-iphone-17",
@@ -12063,7 +12299,9 @@
         "https://storage.googleapis.com/play_public/supported_devices.csv",
         "https://github.com/MoazEb/tac-database",
         "docs/device_profile_research.md"
-      ]
+      ],
+      "redroid_image": null,
+      "redroid_image_exact": null
     }
   ]
 }

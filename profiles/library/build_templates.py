@@ -11,6 +11,14 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "templates.json"
 
 SDK = {"13": 33, "14": 34, "15": 35, "16": 36, "17": 37}
+# Keep in sync with profiles.schema.REDROID_IMAGE_BY_RELEASE (Hub tags, not *-arm64).
+REDROID_IMAGE_BY_RELEASE = {
+    "12": "redroid/redroid:12.0.0_64only-latest",
+    "13": "redroid/redroid:13.0.0_64only-latest",
+    "14": "redroid/redroid:14.0.0_64only-latest",
+    "15": "redroid/redroid:15.0.0_64only-latest",
+    "16": "redroid/redroid:16.0.0_64only-latest",
+}
 BUILD = {
     "14": ("UP1A.231005.007", "2024-10-01"),
     "15": ("AP3A.241005.015", "2025-01-01"),
@@ -257,6 +265,10 @@ def build(tac_csv: Path) -> dict:
             fingerprint = fp(brand, product, device, now, build_id, incremental)
             os_name = "Android"
             sdk = SDK[now]
+            redroid_image = REDROID_IMAGE_BY_RELEASE.get(now)
+            redroid_image_exact = True if redroid_image else False
+            if redroid_image is None:
+                redroid_image = REDROID_IMAGE_BY_RELEASE["16"]
         else:
             build_id = f"{now}LAB"
             patch = "2026-12-01"
@@ -264,6 +276,8 @@ def build(tac_csv: Path) -> dict:
             fingerprint = f"{brand}/{product}/{device}:{now}/{build_id}/{incremental}:user/release-keys"
             os_name = "iOS"
             sdk = None
+            redroid_image = None
+            redroid_image_exact = None
         templates.append(
             {
                 "template_id": template_id,
@@ -348,6 +362,8 @@ def build(tac_csv: Path) -> dict:
                     "https://github.com/MoazEb/tac-database",
                     "docs/device_profile_research.md",
                 ],
+                "redroid_image": redroid_image,
+                "redroid_image_exact": redroid_image_exact,
             }
         )
     return {

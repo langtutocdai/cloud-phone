@@ -23,7 +23,8 @@ Each profile binds one template (brand/model/device/board/hardware/SoC/GPU/displ
 - serial by OEM family
 - `android_id` 16 hex (Android)
 - Wi-Fi / BT MAC locally-administered unicast
-- VN carrier / `vi-VN` / `Asia/Ho_Chi_Minh` by default
+- VN carrier / `vi-VN` / `Asia/Ho_Chi_Minh` by default; IMSI MCC/MNC and ICCID issuer follow the selected carrier
+- `redroid_image` hint from the template Android release (Docker Hub `redroid/redroid:<ver>.0.0_64only-latest`; Hub has no `*-arm64` tag). Worker default image remains Android 13 until the runtime is switched.
 
 Same `template_id` + `seed` + `instance_id` rebuilds the same identity. SQLite registry (`profiles/.registry.sqlite`) blocks reuse.
 
